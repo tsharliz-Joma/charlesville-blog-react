@@ -39,6 +39,19 @@ collections:
         }
       - {label: "Tags", name: "tags", widget: "list", required: false}
       - {
+          label: "Thumbnail",
+          name: "thumbnail",
+          widget: "image",
+          required: false,
+          hint: "Optional small image shown on the All journal entries page. Falls back to the main post image if left empty.",
+        }
+      - {
+          label: "Thumbnail Alt",
+          name: "thumbnailAlt",
+          widget: "string",
+          required: false,
+        }
+      - {
           label: "Spotify Playlist URL",
           name: "spotifyUrl",
           widget: "string",

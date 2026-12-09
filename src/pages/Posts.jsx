@@ -108,6 +108,10 @@ const Posts = ({ theme, onToggleTheme }) => {
               ...(post.category ? [post.category] : []),
               ...tags,
             ]
+            const thumbnailSrc = post.thumbnail || post.image || ''
+            const thumbnailAlt = post.thumbnail
+              ? post.thumbnailAlt || post.title || ''
+              : post.imageAlt || post.title || ''
             const maxBadges = 4
             const extraCount = badges.length - maxBadges
             const displayBadges =
@@ -136,16 +140,37 @@ const Posts = ({ theme, onToggleTheme }) => {
                       </span>
                     ))}
                   </div>
-                  <CardTitle className="text-xl mb-1 text-haze">
-                    {post.title}
-                  </CardTitle>
-                  <div className="card-meta">
-                    <CardDescription className="text-xs uppercase tracking-[0.2em] text-steel">
-                      {post.date ? new Date(post.date).toLocaleDateString() : 'Entry'}
-                    </CardDescription>
-                    {readingTime ? (
-                      <span className="card-readtime">~{readingTime} min read</span>
-                    ) : null}
+                  <div className="flex items-start gap-3">
+                    <div className="card-thumb">
+                      {thumbnailSrc ? (
+                        <img
+                          src={thumbnailSrc}
+                          alt={thumbnailAlt}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      ) : (
+                        <img
+                          src="/brand/charlesville-logo-128.png"
+                          alt=""
+                          aria-hidden="true"
+                          className="card-thumb__placeholder"
+                        />
+                      )}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <CardTitle className="text-xl mb-1 text-haze">
+                        {post.title}
+                      </CardTitle>
+                      <div className="card-meta">
+                        <CardDescription className="text-xs uppercase tracking-[0.2em] text-steel">
+                          {post.date ? new Date(post.date).toLocaleDateString() : 'Entry'}
+                        </CardDescription>
+                        {readingTime ? (
+                          <span className="card-readtime">~{readingTime} min read</span>
+                        ) : null}
+                      </div>
+                    </div>
                   </div>
                 </CardHeader>
                 <CardContent>

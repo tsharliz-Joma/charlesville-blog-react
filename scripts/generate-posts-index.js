@@ -71,6 +71,8 @@ const buildIndex = () => {
       tags: normalizeTags(data.tags),
       image: toStringOrEmpty(data.image) || "",
       imageAlt: toStringOrEmpty(data.imageAlt) || "",
+      thumbnail: toStringOrEmpty(data.thumbnail) || "",
+      thumbnailAlt: toStringOrEmpty(data.thumbnailAlt) || "",
       spotifyUrl: toStringOrEmpty(data.spotifyUrl) || "",
       spotifyLabel: toStringOrEmpty(data.spotifyLabel) || "",
       readingTime: estimateReadMinutes(body),
