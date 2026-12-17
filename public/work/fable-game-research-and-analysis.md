@@ -25,7 +25,10 @@ contribution:
   - Summarising Paragraph - Completed summarising paragraph, describing why
     Fable fits the definition of a game, the role of 'play' in the game and how
     Fable successfully creates a fun experience for players.
-  - "Mid-project Reflection - 278 "
-  - Post-project Reflection - 223
+  - Mid-project Reflection -  Rocking with a 278 word mid-project reflection
+    touching the begging of the project, the monotony of referencing and
+    Caillois's elements of play.
+  - Post-project Reflection - Ending on 223 on new perspectives, defining a game
+    through Fullerton's definition, Fun and Skills learnt.
 files: []
 ---
