@@ -30,5 +30,7 @@ contribution:
     Caillois's elements of play.
   - Post-project Reflection - Ending on 223 on new perspectives, defining a game
     through Fullerton's definition, Fun and Skills learnt.
-files: []
+files:
+  - file: /images/uploads/26T2 Charles Joma GIM110.1 (4).pdf
+    label: Fable Document
 ---
