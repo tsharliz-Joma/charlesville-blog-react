@@ -9,4 +9,7 @@ context: "GIM110 (Thinking About Games) "
 role: Research & Analysis
 team: Solo
 tools: []
+goal: Applying the academic research process to Games and Game Development.
+  Recognising and assessing appropriate academic sources in alignment with your
+  intentions.
 ---
