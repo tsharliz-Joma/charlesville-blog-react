@@ -1,7 +1,7 @@
 ---
 title: Fable
 date: 2026-12-17T11:34:00.000+11:00
-type: Game Design Document
+type: Design Research
 summary: "Applying the academic research process to Games and Game Development.
   Recognising and assessing appropriate academic sources in alignment with your
   intentions. "
