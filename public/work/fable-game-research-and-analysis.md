@@ -2,26 +2,23 @@
 title: Fable
 date: 2026-12-17T11:34:00.000+11:00
 type: Game Design Document
-summary: N/A
+summary: "Applying the academic research process to Games and Game Development.
+  Recognising and assessing appropriate academic sources in alignment with your
+  intentions. "
 featured: false
 draft: false
 context: "GIM110 (Thinking About Games) "
 role: Research & Analysis
 team: Solo
 tools: []
-goal: >-
+goal: |-
   
 
   **Timeline**
 
-
   4 Weeks
 
-
   **Goal/Deliverable**
-
-
-  Applying the academic research process to Games and Game Development. Recognising and assessing appropriate academic sources in alignment with your intentions.
 contribution:
   - Annotated Bibliography - Produced an annotated bibliography containing 4
     sources that support my core work. Each source having a 200+ word summary.
