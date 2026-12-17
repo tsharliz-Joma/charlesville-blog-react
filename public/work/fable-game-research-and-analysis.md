@@ -9,9 +9,19 @@ context: "GIM110 (Thinking About Games) "
 role: Research & Analysis
 team: Solo
 tools: []
-goal: Applying the academic research process to Games and Game Development.
-  Recognising and assessing appropriate academic sources in alignment with your
-  intentions.
+goal: >-
+  
+
+  **Timeline**
+
+
+  4 Weeks
+
+
+  **Goal/Deliverable**
+
+
+  Applying the academic research process to Games and Game Development. Recognising and assessing appropriate academic sources in alignment with your intentions.
 contribution:
   - Annotated Bibliography - Produced an annotated bibliography containing 4
     sources that support my core work. Each source having a 200+ word summary.
