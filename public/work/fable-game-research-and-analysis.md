@@ -5,4 +5,7 @@ type: Game Design Document
 summary: N/A
 featured: false
 draft: false
+context: "GIM110 (Thinking About Games) "
+team: Solo
+tools: []
 ---
