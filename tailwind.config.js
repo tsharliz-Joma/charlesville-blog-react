@@ -24,7 +24,8 @@ export default {
       },
       fontFamily: {
         display: ['"Space Grotesk"', '"IBM Plex Sans"', 'system-ui', 'sans-serif'],
-        body: ['"IBM Plex Sans"', 'system-ui', 'sans-serif']
+        body: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
       }
     },
   },

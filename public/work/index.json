@@ -1,0 +1,64 @@
+[
+  {
+    "slug": "player-archetypes-audience-study",
+    "title": "Player Archetypes — Audience Study",
+    "date": "2026-07-07T00:53:00.000Z",
+    "type": "Design Research",
+    "status": "Uni assignment",
+    "featured": true,
+    "order": 2,
+    "summary": "Research into Bartle's taxonomy of player types and what each one means for target audiences, feedback and maximising a game's appeal.",
+    "cover": "/images/uploads/Bartle's-Tax-Chart.png",
+    "coverAlt": "Bartle's taxonomy chart with Killers, Achievers, Explorers and Socialisers plotted on acting/interacting and players/world axes",
+    "context": "GAD175",
+    "role": "Research & analysis",
+    "team": "Solo",
+    "tools": [
+      "Bartle Test",
+      "Research"
+    ],
+    "fileCount": 0,
+    "galleryCount": 0
+  },
+  {
+    "slug": "gdd-structure-and-template",
+    "title": "Game Design Document — Structure & Template",
+    "date": "2026-02-24T04:22:00.000Z",
+    "type": "Game Design Document",
+    "status": "Self-study",
+    "featured": true,
+    "order": 1,
+    "summary": "A breakdown of what a professional GDD has to do for a team, turned into a six-part structure I can reuse as the template for my own projects.",
+    "cover": "/images/uploads/GDD.png",
+    "coverAlt": "Game Design Document title graphic",
+    "context": "",
+    "role": "Research & documentation",
+    "team": "Solo",
+    "tools": [
+      "Research",
+      "Markdown"
+    ],
+    "fileCount": 0,
+    "galleryCount": 0
+  },
+  {
+    "slug": "lowpoly-house-blender",
+    "title": "Low-poly House — Blender Study",
+    "date": "2026-02-12T11:21:00.000Z",
+    "type": "3D Study",
+    "status": "Self-study",
+    "featured": false,
+    "order": null,
+    "summary": "My first complete low-poly build in Blender, covering modelling fundamentals and the workflow between Object and Edit mode.",
+    "cover": "/images/uploads/lowpoly-house.jpg",
+    "coverAlt": "A low-poly house modelled in Blender",
+    "context": "Learning Blender, day 2",
+    "role": "Modelling",
+    "team": "Solo",
+    "tools": [
+      "Blender"
+    ],
+    "fileCount": 0,
+    "galleryCount": 0
+  }
+]

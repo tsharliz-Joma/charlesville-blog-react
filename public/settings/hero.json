@@ -1,12 +1,14 @@
 {
-  "ctaSecondary": "Get journal updates",
-  "eyebrow": "Game design journal",
-  "imageAlt": "Collage of video games, including Halo, gta san andreas, fable, voodoo vince, tony hawk underground 2, prince of persia, the incredible hulk, over the hedge and need for speed underground 2",
-  "cadence": "Weekly",
-  "ctaPrimary": "Browse entries",
-  "mood": "Mellow futurism",
-  "focus": "Game design journal",
-  "title": "Charles's Game Design Journal",
   "image": "/images/uploads/gamecollage.png",
-  "description": "A blog-journal of game design, builds, and lessons I pick up along the way. Short, honest updates as I keep making things."
+  "imageAlt": "Collage of video games, including Halo, gta san andreas, fable, voodoo vince, tony hawk underground 2, prince of persia, the incredible hulk, over the hedge and need for speed underground 2",
+  "eyebrow": "Aspiring Game Producer",
+  "title": "Charles Joma",
+  "description": "I'm studying game design and working toward becoming a Game Producer. Here you'll find my design documents, art briefs and composition studies, plus a journal of what I'm learning along the way.",
+  "ctaPrimary": "View my work",
+  "ctaSecondary": "Read the journal",
+  "stats": [
+    {"label": "Aiming for", "value": "Game Producer"},
+    {"label": "Studying", "value": "Game design"},
+    {"label": "Journal", "value": "Weekly"}
+  ]
 }

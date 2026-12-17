@@ -6,3 +6,11 @@
   for = "/admin/*"
   [headers.values]
     Content-Security-Policy = "default-src 'self'; script-src 'self' https://unpkg.com https://identity.netlify.com 'unsafe-eval' 'unsafe-inline'; script-src-elem 'self' https://unpkg.com https://identity.netlify.com 'unsafe-eval' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://unpkg.com https://identity.netlify.com https://api.netlify.com https://api.github.com https://github.com https://git-gateway.netlify.com; frame-src https://identity.netlify.com; font-src 'self' data:"
+
+# Single-page app: serve index.html for client-side routes such as
+# /work/my-gdd or /posts/my-entry so shared links don't 404. Real files
+# (posts/*.md, work/*.md, images, /admin) are still served as-is.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

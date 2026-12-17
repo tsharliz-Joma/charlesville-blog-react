@@ -80,3 +80,16 @@ To tweak colours or fonts, edit `tailwind.config.js` and adjust the
    detailed setup instructions.
 
 Once deployed, you can visit `/admin` on your site to log into the CMS.
+
+## Work (portfolio)
+
+Portfolio pieces (GDDs, art briefs, composition studies, production plans)
+live in `public/work/*.md` and are edited in the CMS under **Work**. Each
+piece can have a role/team/timeline/tools spec sheet, embedded PDF documents,
+an image gallery with a lightbox, a process write-up and a reflection.
+
+- `scripts/generate-work-index.js` builds `public/work/index.json`; it runs
+  automatically before `npm run dev` and `npm run build`.
+- Tick **Featured on home page** to show a piece in the home page's
+  Selected Work row, and **Hide (draft)** to keep it off the live site.
+- Routes: `/work` (filterable grid) and `/work/:slug` (case study page).

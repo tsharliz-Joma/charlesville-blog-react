@@ -1,6 +1,6 @@
 import React, {useEffect, useMemo, useRef, useState} from "react";
 import {Link} from "react-router-dom";
-import {FiMoon, FiSun} from "react-icons/fi";
+import {FiArrowRight} from "react-icons/fi";
 import {
   Card,
   CardHeader,
@@ -10,6 +10,29 @@ import {
   CardFooter,
 } from "../components/ui/card";
 import AboutSection from "../components/about-section";
+import Navbar from "../components/navbar";
+import WorkCard from "../components/work-card";
+import useDocumentTitle from "../hooks/useDocumentTitle";
+import {fetchIndex, sortWork} from "../lib/content";
+
+const DEFAULT_HERO = {
+  image: "/hero-default.svg",
+  imageAlt: "City lights reflected on rain-slick streets",
+  eyebrow: "Aspiring Game Producer",
+  title: "Charles Joma",
+  description:
+    "I'm studying game design and working toward becoming a Game Producer. Here you'll find my design documents, art briefs and composition studies, plus a journal of what I'm learning along the way.",
+  ctaPrimary: "View my work",
+  ctaSecondary: "Read the journal",
+  stats: [
+    {label: "Aiming for", value: "Game Producer"},
+    {label: "Studying", value: "Game design"},
+    {label: "Journal", value: "Weekly"},
+  ],
+};
+
+const DEFAULT_ABOUT_BODY =
+  "Welcome! I'm Charles. A 26yo finally pursuing my childhood dream of working in games, with my sights set on becoming a Game Producer. Explore my work and journal entries on game dev, coding, meetup learnings, and fun side quests that involve games. If something here helps, subscribing would make my day. P.L.S. (Peace, love, and soul).";
 
 // Home page displays a grid of posts. Posts are loaded from
 // public/posts/index.json. Each entry should include a slug,
@@ -17,31 +40,19 @@ import AboutSection from "../components/about-section";
 // consistent look and feel.
 const Home = ({theme, onToggleTheme}) => {
   const [posts, setPosts] = useState([]);
-  const [hero, setHero] = useState({
-    image: "/hero-default.svg",
-    imageAlt: "City lights reflected on rain-slick streets",
-    eyebrow: "Game design journal",
-    title: "Charles's Game Design Journal",
-    description:
-      "A blog-journal of game design, builds, and lessons I pick up along the way. Short, honest updates as I keep making things.",
-    ctaPrimary: "Browse entries",
-    ctaSecondary: "Get journal updates",
-    cadence: "Bi-weekly",
-    focus: "Game design journal",
-    mood: "Mellow futurism",
-  });
+  useDocumentTitle();
+  const [hero, setHero] = useState(DEFAULT_HERO);
+  const [work, setWork] = useState([]);
   const [about, setAbout] = useState({
     eyebrow: "About",
     title: "Hey, I'm Charles",
-    body:
-      "Welcome! I'm Charles. A 26yo finally pursuing my childhood dream of becoming a game designer. Explore my journal entries on game dev, coding, meetup learnings, and fun side quests that involve games. It's mostly for me, but I hope you enjoy reading and learn something too. If an entry helps, subscribing would make my day. P.L.S. (Peace, love, and soul).",
+    body: DEFAULT_ABOUT_BODY,
     image: "",
     imageAlt: "",
   });
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState("idle");
   const [message, setMessage] = useState("");
-  const [isNavScrolled, setIsNavScrolled] = useState(false);
   const recaptchaSiteKey = import.meta.env.VITE_RECAPTCHA_SITE_KEY;
   const recaptchaScriptPromise = useRef(null);
   const heroRef = useRef(null);
@@ -64,14 +75,9 @@ const Home = ({theme, onToggleTheme}) => {
   }, []);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsNavScrolled(window.scrollY > 12);
-    };
-
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, {passive: true});
-
-    return () => window.removeEventListener("scroll", handleScroll);
+    fetchIndex("/work/index.json")
+      .then((data) => setWork(sortWork(data)))
+      .catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -81,22 +87,28 @@ const Home = ({theme, onToggleTheme}) => {
         return res.json();
       })
       .then((data) => {
-        if (data && data.image) {
-          setHero({
-            image: data.image,
-            imageAlt: data.imageAlt || "Hero image",
-            eyebrow: data.eyebrow || "Game design journal",
-            title: data.title || "Charles's Game Design Journal",
-            description:
-              data.description ||
-              "A blog-journal of game design, builds, and lessons I pick up along the way. Short, honest updates as I keep making things.",
-            ctaPrimary: data.ctaPrimary || "Browse entries",
-            ctaSecondary: data.ctaSecondary || "Get journal updates",
-            cadence: data.cadence || "Bi-weekly",
-            focus: data.focus || "Game design journal",
-            mood: data.mood || "Mellow futurism",
-          });
-        }
+        if (!data) return;
+        // Prefer the editable `stats` list; fall back to the older
+        // cadence/focus/mood fields so existing CMS content still renders.
+        const legacyStats = [
+          data.cadence && {label: "Cadence", value: data.cadence},
+          data.focus && {label: "Focus", value: data.focus},
+          data.mood && {label: "Mood", value: data.mood},
+        ].filter(Boolean);
+        const stats =
+          Array.isArray(data.stats) && data.stats.length
+            ? data.stats.filter((item) => item && item.value)
+            : legacyStats;
+        setHero({
+          image: data.image || DEFAULT_HERO.image,
+          imageAlt: data.imageAlt || DEFAULT_HERO.imageAlt,
+          eyebrow: data.eyebrow || DEFAULT_HERO.eyebrow,
+          title: data.title || DEFAULT_HERO.title,
+          description: data.description || DEFAULT_HERO.description,
+          ctaPrimary: data.ctaPrimary || DEFAULT_HERO.ctaPrimary,
+          ctaSecondary: data.ctaSecondary || DEFAULT_HERO.ctaSecondary,
+          stats: stats.length ? stats : DEFAULT_HERO.stats,
+        });
       })
       .catch(() => {});
   }, []);
@@ -112,9 +124,7 @@ const Home = ({theme, onToggleTheme}) => {
         setAbout({
           eyebrow: data.eyebrow || "About",
           title: data.title || "Hey, I'm Charles",
-          body:
-            data.body ||
-            "Welcome! I'm Charles. A 26yo finally pursuing my childhood dream of becoming a game designer. Explore my journal entries on game dev, coding, meetup learnings, and fun side quests that involve games. It's mostly for me, but I hope you enjoy reading and learn something too. If an entry helps, subscribing would make my day. P.L.S. (Peace, love, and soul).",
+          body: data.body || DEFAULT_ABOUT_BODY,
           image: data.image || "",
           imageAlt: data.imageAlt || "",
         });
@@ -422,100 +432,84 @@ const Home = ({theme, onToggleTheme}) => {
     }
   };
 
+  // `work` is already sorted featured-first, so this fills any gaps with the latest pieces.
+  const selectedWork = work.slice(0, 3);
+
   return (
     <div className="container mx-auto px-4 pt-3 pb-10 flex flex-col items-center text-center">
-      <nav
-        className={`nav-sticky w-full max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4 ${
-          isNavScrolled ? "nav-sticky--active" : ""
-        }`}
-      >
-        <div>
-          <p className="text-xs uppercase tracking-[0.35em] text-steel">
-            Charlesville
-          </p>
-          <p className="font-display text-lg text-haze">Game Dev Journal</p>
-        </div>
-        <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-steel">
-          <a href="#posts" className="nav-link transition-colors">
-            Posts
-          </a>
-          <Link to="/posts" className="nav-link transition-colors">
-            All posts
-          </Link>
-          <a href="#about" className="nav-link transition-colors">
-            About
-          </a>
-          <a href="#subscribe" className="nav-link transition-colors">
-            Subscribe
-          </a>
-        </div>
-        <button
-          type="button"
-          onClick={onToggleTheme}
-          className="inline-flex items-center gap-2 rounded-full border border-slate bg-smoke/80 px-4 py-2 text-xs uppercase tracking-[0.3em] text-fog backdrop-blur hover:text-haze hover:border-haze transition"
-          aria-label="Toggle color theme">
-          {theme === "light" ? <FiMoon size={16} /> : <FiSun size={16} />}
-          <span className="hidden sm:inline">
-            {theme === "light" ? "Night" : "Day"}
-          </span>
-        </button>
-      </nav>
+      <Navbar theme={theme} onToggleTheme={onToggleTheme} />
 
       <section
-        className="hero-bleed mt-4"
+        className="hero-bleed"
         ref={heroRef}
+        aria-label="Introduction"
         style={{
           "--hero-image": hero.image ? `url(${hero.image})` : "none",
         }}>
         <div className="hero-bleed__noise" aria-hidden="true" />
-        <div className="hero-bleed__content mx-auto w-full max-w-6xl px-6 pt-8 pb-14 sm:px-10 sm:pt-12 sm:pb-20">
-          <div className="flex flex-col items-center gap-4 text-center">
-            <p className="text-xs uppercase tracking-[0.4em] text-steel">
+        <div className="hero-bleed__content mx-auto w-full max-w-6xl px-6 pt-24 pb-16 sm:px-10 sm:pt-32 sm:pb-24">
+          <div className="flex flex-col items-center gap-5 text-center">
+            <p className="hero-eyebrow">
+              <span className="hero-eyebrow__dot" aria-hidden="true" />
               {hero.eyebrow}
             </p>
-            <h1 className="hero-title text-4xl sm:text-5xl font-display font-semibold text-haze">
+            <h1 className="hero-title text-5xl sm:text-7xl font-display font-semibold text-haze tracking-tight">
               {hero.title}
             </h1>
-            <p className="hero-copy text-fog max-w-2xl">{hero.description}</p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a
-              href="#posts"
-              className="cta-button px-6 py-3 rounded-full bg-neon text-noir font-semibold tracking-wide shadow-glow hover:bg-haze hover:text-noir transition">
-              {hero.ctaPrimary}
-            </a>
-              <a
-                href="#subscribe"
-                className="px-6 py-3 rounded-full border border-slate text-fog hover:text-haze hover:border-haze transition">
+            <p className="hero-copy text-fog text-lg max-w-2xl">{hero.description}</p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-2">
+              <Link to="/#work" className="btn-primary cta-button">
+                {hero.ctaPrimary} <FiArrowRight size={16} aria-hidden="true" />
+              </Link>
+              <Link to="/#posts" className="btn-secondary">
                 {hero.ctaSecondary}
-              </a>
+              </Link>
             </div>
-            <div className="grid gap-4 sm:grid-cols-3 w-full max-w-3xl mt-6">
-              {[
-                {label: "Cadence", value: hero.cadence},
-                {label: "Focus", value: hero.focus},
-                {label: "Mood", value: hero.mood},
-              ].map((item) => (
-              <div
-                key={item.label}
-                className="hero-stat rounded-2xl border border-slate/60 bg-smoke/70 px-5 py-4 text-center backdrop-blur-sm">
-                <p className="text-xs uppercase tracking-[0.3em] text-steel">
-                  {item.label}
-                </p>
-                  <p className="mt-2 text-haze font-semibold">{item.value}</p>
-                </div>
-              ))}
-            </div>
+            {hero.stats?.length ? (
+              <dl className={`grid gap-4 w-full max-w-3xl mt-8 ${hero.stats.length >= 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
+                {hero.stats.map((item) => (
+                  <div
+                    key={`${item.label}-${item.value}`}
+                    className="hero-stat rounded-2xl border border-slate/60 bg-smoke/70 px-5 py-4 text-center backdrop-blur-sm">
+                    <dt className="text-xs uppercase tracking-[0.3em] text-steel">
+                      {item.label}
+                    </dt>
+                    <dd className="mt-2 text-haze font-semibold">{item.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            ) : null}
           </div>
-
-          <AboutSection
-            eyebrow={about.eyebrow}
-            title={about.title}
-            body={about.body}
-            image={about.image}
-            imageAlt={about.imageAlt}
-            theme={theme}
-          />
         </div>
+      </section>
+
+      <section id="work" className="w-full max-w-6xl mt-4">
+        <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-center sm:text-left">
+          <div>
+            <p className="text-xs uppercase tracking-[0.3em] text-steel">
+              Selected work
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-display text-haze mt-2">
+              Documents, briefs &amp; studies
+            </h2>
+          </div>
+          {work.length ? (
+            <Link to="/work" className="inline-flex items-center justify-center gap-2 text-sm">
+              View all work ({work.length}) <FiArrowRight size={14} aria-hidden="true" />
+            </Link>
+          ) : null}
+        </div>
+        {selectedWork.length ? (
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {selectedWork.map((item) => (
+              <WorkCard key={item.slug} item={item} />
+            ))}
+          </div>
+        ) : (
+          <div className="glass-panel rounded-2xl px-6 py-10 text-center">
+            <p className="text-steel">Work samples are on the way.</p>
+          </div>
+        )}
       </section>
 
       {sortedPosts.length === 0 ? (
@@ -523,14 +517,17 @@ const Home = ({theme, onToggleTheme}) => {
           No entries yet. Add one via the CMS!
         </p>
       ) : (
-        <div id="posts" className="w-full max-w-6xl mt-12">
+        <div id="posts" className="w-full max-w-6xl mt-20">
           <div className="mb-6 text-center sm:text-left">
             <p className="text-xs uppercase tracking-[0.3em] text-steel">
-              Latest entries
+              From the journal
             </p>
             <h2 className="text-2xl sm:text-3xl font-display text-haze mt-2">
               Recent journal notes
             </h2>
+            <Link to="/posts" className="mt-2 inline-flex items-center gap-2 text-sm">
+              All entries <FiArrowRight size={14} aria-hidden="true" />
+            </Link>
           </div>
           <div className="marquee-shell marquee-shell--single">
             <div className="marquee-row" ref={marqueeRowRefA}>
@@ -603,7 +600,16 @@ const Home = ({theme, onToggleTheme}) => {
         </div>
       )}
 
-      <section id="subscribe" className="w-full max-w-4xl mt-14">
+      <AboutSection
+        eyebrow={about.eyebrow}
+        title={about.title}
+        body={about.body}
+        image={about.image}
+        imageAlt={about.imageAlt}
+        theme={theme}
+      />
+
+      <section id="subscribe" className="w-full max-w-4xl mt-20">
         <div className="glass-panel rounded-3xl px-6 py-8 sm:px-10 text-center">
           <p className="text-xs uppercase tracking-[0.3em] text-steel">
             Subscribe

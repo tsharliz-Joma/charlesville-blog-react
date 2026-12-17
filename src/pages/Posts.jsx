@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { FiMoon, FiSun } from 'react-icons/fi'
+import Navbar from '../components/navbar'
+import useDocumentTitle from '../hooks/useDocumentTitle'
 import {
   Card,
   CardHeader,
@@ -11,6 +12,7 @@ import {
 } from '../components/ui/card'
 
 const Posts = ({ theme, onToggleTheme }) => {
+  useDocumentTitle('Journal')
   const [posts, setPosts] = useState([])
 
   useEffect(() => {
@@ -64,42 +66,25 @@ const Posts = ({ theme, onToggleTheme }) => {
   }
 
   return (
-    <div className="container mx-auto px-4 py-10">
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8">
-        <div className="flex flex-col items-center sm:items-start gap-1">
-          <Link to="/" className="text-neon hover:text-haze underline">
-            ← Back to journal
-          </Link>
-          <p className="text-xs uppercase tracking-[0.3em] text-steel">
-            All entries
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={onToggleTheme}
-          className="inline-flex items-center gap-2 rounded-full border border-slate bg-smoke/80 px-4 py-2 text-xs uppercase tracking-[0.3em] text-fog backdrop-blur hover:text-haze hover:border-haze transition"
-          aria-label="Toggle color theme"
-        >
-          {theme === 'light' ? <FiMoon size={16} /> : <FiSun size={16} />}
-          <span className="hidden sm:inline">
-            {theme === 'light' ? 'Night' : 'Day'}
-          </span>
-        </button>
-      </div>
+    <div className="container mx-auto px-4 pt-3 pb-10">
+      <Navbar theme={theme} onToggleTheme={onToggleTheme} />
 
-      <div className="mb-8 text-center">
-        <h1 className="text-3xl sm:text-4xl font-display text-haze">
+      <div className="mx-auto max-w-3xl mt-12 mb-10 text-center">
+        <p className="text-xs uppercase tracking-[0.3em] text-steel">
+          Journal
+        </p>
+        <h1 className="text-3xl sm:text-5xl font-display text-haze mt-3">
           All journal entries
         </h1>
-        <p className="text-steel mt-3">
-          A collection of everything I have published so far.
+        <p className="text-fog mt-4">
+          Notes on game design, tools, coursework and side quests, written as I learn.
         </p>
       </div>
 
       {normalizedPosts.length === 0 ? (
         <p className="text-steel text-center">No entries yet. Add one via the CMS!</p>
       ) : (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mx-auto max-w-6xl grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {normalizedPosts.map((post) => {
             const tags = normalizeTags(post.tags)
             const isNew = isRecentPost(post.date)

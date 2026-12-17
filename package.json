@@ -3,8 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/generate-posts-index.js && node scripts/generate-work-index.js",
     "dev": "vite",
-    "prebuild": "node scripts/generate-posts-index.js && node scripts/generate-rss.js",
+    "prebuild": "node scripts/generate-posts-index.js && node scripts/generate-work-index.js && node scripts/generate-rss.js",
     "build": "vite build",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",

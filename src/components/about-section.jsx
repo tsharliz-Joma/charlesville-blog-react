@@ -35,6 +35,7 @@ const AboutSection = ({eyebrow, title, body, image, imageAlt, theme}) => {
       rafId = requestAnimationFrame(updateProgress);
     };
 
+    updateProgress();
     window.addEventListener("scroll", handleScroll, {passive: true});
     window.addEventListener("resize", handleScroll);
 

@@ -127,6 +127,111 @@ collections:
           required: false,
         }
       - {label: "Body", name: "body", widget: "markdown", required: false}
+  - name: "work"
+    label: "Work"
+    label_singular: "Work piece"
+    description: "Portfolio pieces: GDDs, art briefs, composition studies, production plans. Lead with your role and the decisions you made, show the real documents, and finish with an honest reflection."
+    folder: "public/work"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    summary: "{{title}} | {{type}}"
+    sortable_fields: ["date", "title", "type"]
+    view_groups:
+      - {label: "Type", field: "type"}
+    fields:
+      - {label: "Title", name: "title", widget: "string"}
+      - {label: "Date", name: "date", widget: "datetime", hint: "When the piece was finished (used for ordering)."}
+      - label: "Type"
+        name: "type"
+        widget: "select"
+        options:
+          [
+            "Game Design Document",
+            "Art Brief",
+            "Composition Study",
+            "Production Plan",
+            "Pitch Deck",
+            "Design Research",
+            "3D Study",
+            "Prototype",
+            "Other",
+          ]
+        default: "Game Design Document"
+      - label: "Status"
+        name: "status"
+        widget: "select"
+        required: false
+        options:
+          [
+            "Uni assignment",
+            "Personal project",
+            "Self-study",
+            "Game jam",
+            "In progress",
+            "Prototype",
+            "Released",
+          ]
+      - {label: "Summary", name: "summary", widget: "text", hint: "1–2 sentences: what it is and why it matters. Shown on cards."}
+      - {label: "Featured on home page", name: "featured", widget: "boolean", default: false, required: false}
+      - {label: "Featured order", name: "order", widget: "number", required: false, value_type: "int", hint: "Lower numbers show first among featured pieces."}
+      - {label: "Hide (draft)", name: "draft", widget: "boolean", default: false, required: false, hint: "Keep this piece off the live site until it's ready."}
+      - {label: "Cover image", name: "cover", widget: "image", required: false}
+      - {label: "Cover alt text", name: "coverAlt", widget: "string", required: false}
+      - {label: "Context", name: "context", widget: "string", required: false, hint: "e.g. GAD175 coursework, Game jam, Personal"}
+      - {label: "My role", name: "role", widget: "string", required: false, hint: "e.g. Producer & Designer"}
+      - {label: "Team", name: "team", widget: "string", required: false, hint: "e.g. Solo, or 4 people (2 art, 1 code, me)"}
+      - {label: "Timeline", name: "timeline", widget: "string", required: false, hint: "e.g. 3 weeks, Feb–Mar 2026"}
+      - label: "Tools"
+        name: "tools"
+        widget: "list"
+        required: false
+        field: {label: "Tool", name: "tool", widget: "string"}
+      - {label: "The brief (goal & constraints)", name: "goal", widget: "markdown", required: false, hint: "What were you asked to make, for whom, and within what limits?"}
+      - label: "What I did"
+        name: "contribution"
+        widget: "list"
+        required: false
+        hint: "One line per responsibility or decision you owned."
+        field: {label: "Point", name: "point", widget: "string"}
+      - label: "Documents (PDF)"
+        name: "files"
+        widget: "list"
+        required: false
+        summary: "{{fields.label}}"
+        fields:
+          - {label: "Label", name: "label", widget: "string"}
+          - {label: "File", name: "file", widget: "file", hint: "Upload a PDF. It's embedded on the page with open and download buttons."}
+          - {label: "Description", name: "description", widget: "string", required: false}
+      - label: "Gallery (boards, studies, spreads)"
+        name: "gallery"
+        widget: "list"
+        required: false
+        summary: "{{fields.caption}}"
+        fields:
+          - {label: "Image", name: "image", widget: "image"}
+          - {label: "Caption", name: "caption", widget: "string", required: false}
+          - {label: "Alt text", name: "alt", widget: "string", required: false}
+      - label: "Reflection"
+        name: "reflection"
+        widget: "object"
+        required: false
+        collapsed: false
+        fields:
+          - {label: "What went well", name: "wentWell", widget: "markdown", required: false}
+          - {label: "What I'd change", name: "improve", widget: "markdown", required: false}
+          - {label: "What I'm taking forward", name: "nextTime", widget: "markdown", required: false}
+      - label: "Related journal entries"
+        name: "relatedPosts"
+        widget: "relation"
+        collection: "posts"
+        search_fields: ["title"]
+        value_field: "{{slug}}"
+        display_fields: ["title"]
+        multiple: true
+        required: false
+      - {label: "Process (body)", name: "body", widget: "markdown", required: false, hint: "How it came together: iterations, decisions, trade-offs."}
   - name: "site"
     label: "Site"
     files:
@@ -146,9 +251,16 @@ collections:
           - {label: "Hero Description", name: "description", widget: "text"}
           - {label: "Primary CTA", name: "ctaPrimary", widget: "string"}
           - {label: "Secondary CTA", name: "ctaSecondary", widget: "string"}
-          - {label: "Cadence", name: "cadence", widget: "string"}
-          - {label: "Focus", name: "focus", widget: "string"}
-          - {label: "Mood", name: "mood", widget: "string"}
+          - label: "Hero stats"
+            name: "stats"
+            widget: "list"
+            required: false
+            max: 3
+            summary: "{{fields.label}}: {{fields.value}}"
+            hint: "Up to three small facts under the hero, e.g. Aiming for → Game Producer."
+            fields:
+              - {label: "Label", name: "label", widget: "string"}
+              - {label: "Value", name: "value", widget: "string"}
       - name: "about"
         label: "About"
         file: "public/settings/about.json"

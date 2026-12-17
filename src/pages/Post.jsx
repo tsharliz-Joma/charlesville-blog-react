@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
-import { FiCheck, FiMoon, FiPlay, FiSun, FiX } from 'react-icons/fi'
+import { FiArrowLeft, FiCheck, FiPlay, FiX } from 'react-icons/fi'
 import yaml from 'js-yaml'
+import Navbar from '../components/navbar'
+import useDocumentTitle from '../hooks/useDocumentTitle'
 
 // Post page loads a markdown file based on the slug route param and renders it.
 const Post = ({ theme, onToggleTheme }) => {
@@ -15,6 +17,7 @@ const Post = ({ theme, onToggleTheme }) => {
   const [quizCompleted, setQuizCompleted] = useState(false)
   const [quizError, setQuizError] = useState('')
   const [readingProgress, setReadingProgress] = useState(0)
+  useDocumentTitle(meta.title)
 
   const parseFrontmatter = (raw) => {
     if (!raw.startsWith('---')) {
@@ -93,7 +96,9 @@ const Post = ({ theme, onToggleTheme }) => {
   useEffect(() => {
     fetch(`/posts/${slug}.md`)
       .then((res) => {
-        if (!res.ok) throw new Error('Post not found')
+        // With SPA routing, a missing file can come back as index.html.
+        const type = res.headers.get('content-type') || ''
+        if (!res.ok || type.includes('text/html')) throw new Error('Post not found')
         return res.text()
       })
       .then((text) => {
@@ -207,26 +212,14 @@ const Post = ({ theme, onToggleTheme }) => {
         style={{ transform: `scaleX(${readingProgress})` }}
         aria-hidden="true"
       />
-      <div className="container mx-auto px-4 py-10">
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6">
-      <Link
-        to="/"
-        className="text-neon hover:text-haze underline"
-      >
-        ← Back to journal
-      </Link>
-        <button
-          type="button"
-          onClick={onToggleTheme}
-          className="inline-flex items-center gap-2 rounded-full border border-slate bg-smoke/80 px-4 py-2 text-xs uppercase tracking-[0.3em] text-fog backdrop-blur hover:text-haze hover:border-haze transition"
-          aria-label="Toggle color theme"
-        >
-          {theme === 'light' ? <FiMoon size={16} /> : <FiSun size={16} />}
-          <span className="hidden sm:inline">
-            {theme === 'light' ? 'Night' : 'Day'}
-          </span>
-        </button>
-      </div>
+      <div className="container mx-auto px-4 pt-3 pb-10">
+      <Navbar theme={theme} onToggleTheme={onToggleTheme} />
+      <div className="mx-auto max-w-4xl">
+      <nav aria-label="Breadcrumb" className="mt-8 mb-6 text-sm">
+        <Link to="/posts" className="inline-flex items-center gap-2 text-steel hover:text-haze no-underline">
+          <FiArrowLeft size={14} /> All journal entries
+        </Link>
+      </nav>
       <header className="mb-8 text-center">
         <p className="text-xs uppercase tracking-[0.3em] text-steel">
           {meta.date ? new Date(meta.date).toLocaleDateString() : 'Entry'}
@@ -461,6 +454,7 @@ const Post = ({ theme, onToggleTheme }) => {
         ) : null}
         {markdown ? <ReactMarkdown>{markdown}</ReactMarkdown> : null}
       </article>
+      </div>
     </div>
     </>
   )
