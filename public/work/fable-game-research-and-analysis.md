@@ -13,6 +13,11 @@ goal: Applying the academic research process to Games and Game Development.
   Recognising and assessing appropriate academic sources in alignment with your
   intentions.
 contribution:
-  - Produced an annotated bibliography containing 4 sources that support my core
-    work. Each source having a 200+ word summary.
+  - Annotated Bibliography - Produced an annotated bibliography containing 4
+    sources that support my core work. Each source having a 200+ word summary.
+  - Summarising Paragraph - Completed summarising paragraph, describing why
+    Fable fits the definition of a game, the role of 'play' in the game and how
+    Fable successfully creates a fun experience for players.
+  - "Mid-project Reflection - 278 "
+  - Post-project Reflection - 223
 ---
